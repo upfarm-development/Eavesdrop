@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Deliberately still the pre-rename name. A container identifier is opaque
+	     and never shown to anyone, but it is the address of the data: pointing at
+	     iCloud.com.example.Eavesdrop would create an empty container and abandon
+	     every synced library, so the app keeps the one that already holds them.
+	     It does not have to match the bundle identifier. -->
+	<key>com.apple.developer.icloud-container-identifiers</key>
+	<array>
+		<string>iCloud.com.example.eavesdrop</string>
+	</array>
+	<key>com.apple.developer.icloud-services</key>
+	<array>
+		<string>CloudKit</string>
+	</array>
+	<!-- CloudKit tells the app about remote changes with a silent push. Without
+	     this, edits from another device only turn up on a later launch. Xcode
+	     rewrites "development" to "production" for App Store builds. -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- Granted by Apple on request, 2026-08-18. Not self-service like the rest of
+	     these: without it the CarPlay scene is never created on a head unit, and a
+	     build that claims it before the profile carries it fails to sign rather
+	     than quietly shipping without it — which is the good failure. -->
+	<!-- Puts the show's cover where the app icon normally sits, by posting the
+	     new-episode alert as a message from the show. Self-service, but note what
+	     Apple's own description of it says: "notifications for communication from
+	     a person to a person or persons." A podcast is not a person, so this is
+	     off-label, and App Store Review guidelines 2.5.1 and 2.5.11(i) are the
+	     ones that would bite. Claiming it without the capability on the App ID
+	     fails to sign rather than shipping quietly, same as CarPlay below. -->
+	<key>com.apple.developer.usernotifications.communication</key>
+	<true/>
+	<key>com.apple.developer.carplay-audio</key>
+	<true/>
+</dict>
+</plist>

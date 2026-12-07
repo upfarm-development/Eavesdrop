@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Eavesdrop collects nothing and tracks nobody. Subscriptions, playback
+	     positions and settings live in the listener's own iCloud account via
+	     CloudKit, which the developer cannot read, so none of it is "collected"
+	     in the sense this manifest means. -->
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<!-- UserDefaults, for this app's own settings only: the deduplication
+		     sweep's last-swept episode count and the one-shot flag for the
+		     entity repair. CA92.1 is the reason for an app reading and writing
+		     its own defaults. -->
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+		<!-- File timestamps, for the artwork cache alone: the least recently
+		     read covers are the ones trimmed when it exceeds its budget. 3B52.1
+		     is the reason for timestamps of files inside the app's own
+		     container, which is where this cache lives. -->
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>3B52.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

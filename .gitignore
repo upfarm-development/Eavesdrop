@@ -1,0 +1,40 @@
+# Build output. The wildcard rather than a list of names: a derived-data
+# directory picked for one simulator run got committed once — 3,800 files of
+# index store and test logs — because it was called something the list did not
+# happen to mention.
+build*/
+DerivedData/
+*.xcuserstate
+
+# Xcode per-user state — schemes and window layout, not project config
+xcuserdata/
+
+# macOS
+.DS_Store
+
+# The icon pack's sources. The thirty icons are in the asset catalogue already,
+# so tracking them here as well is 48 MB of the same pixels twice. The six logo
+# files are the exception: they are for the interface rather than the home
+# screen, they are not in the catalogue, and they are small.
+icon-pack/*
+!icon-pack/*-logo-*.png
+
+# Same rule for the light/dark pack: the sixty icons are in the asset catalogue,
+# the six logo files are not.
+icon-pack-modes/*
+!icon-pack-modes/*-logo-*.png
+
+# The final six-colourway delivery. Every icon in it is in the asset catalogue;
+# nothing here is exempt the way the logo files are, since this drop had none.
+eavesdrop-icons-final/
+
+# The redesign mockup export: a 3.8 MB design-tool bundle, reference only,
+# nothing in it ships. The brief and the behaviour contract next to it are
+# small and worth keeping in history; this one is not.
+Eavesdrop mockups.html
+
+# Signing keys. The CloudKit server-to-server key lives outside this repository
+# entirely, and this is only here so that a copy
+# dropped in by accident cannot be committed by accident too.
+*.pem
+*.p8
